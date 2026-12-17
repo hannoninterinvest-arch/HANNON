@@ -1,6 +1,6 @@
 # HANNON SEO, indexing and Search Console guide
 
-Canonical origin: **https://hannoninterinvest.com** (no `www`).
+Canonical origin: **https://www.hannoninterinvest.com** (`www`).
 Everything below describes what is implemented in the repository and what the site owner still has to do manually. Nothing here guarantees rankings, sitelinks, rich results or a Knowledge Panel: those are decided by search engines.
 
 ## What is implemented
@@ -17,7 +17,7 @@ Everything below describes what is implemented in the repository and what the si
 | Web app manifest | `app/manifest.ts` -> `/manifest.webmanifest` |
 | noindex for private areas (`/admin`, `/login`, `/register`, `/dashboard`) | `app/*/layout.tsx` (meta robots) and `X-Robots-Tag` in `next.config.js` |
 | noindex for `*.vercel.app` aliases and for previews | `next.config.js` headers, `INDEXABLE` in `lib/seo.ts`, `robots.ts` |
-| `www` -> apex permanent redirect | `vercel.json` |
+| Apex -> `www` redirect | Production domain configuration (observed on live site; verify after deployment) |
 | Favicons, Apple touch icon, PWA icons, 1200x630 social preview | `public/` |
 | Company presentation (visible, in the homepage HTML) | `components/AboutSection.tsx`, `/about` |
 
@@ -48,8 +48,8 @@ sameAs: ["https://www.linkedin.com/company/<official-page>"],
 
 ## Vercel domain setup (owner action)
 
-1. Vercel project -> Settings -> Domains: add `hannoninterinvest.com` and set it as the **Production** domain.
-2. Add `www.hannoninterinvest.com` as well. `vercel.json` already redirects it to the apex with a 308. (Alternatively set the redirect in the Domains screen; do not configure both differently.)
+1. Vercel project -> Settings -> Domains: keep `www.hannoninterinvest.com` as the **Production** domain.
+2. Keep `hannoninterinvest.com` as a permanent redirect to `www.hannoninterinvest.com` in the Domains screen.
 3. HTTP is redirected to HTTPS automatically by Vercel.
 4. Do not set `NEXT_PUBLIC_SITE_URL` or similar: the origin is a constant in `lib/seo.ts`.
 
@@ -60,21 +60,21 @@ Search Console verification and sitemap submission have **not** been performed. 
 1. Open https://search.google.com/search-console and choose **Add property** -> **Domain**. Enter `hannoninterinvest.com`. A Domain property covers `www`, non-www, HTTP and HTTPS.
 2. Verify with **DNS**: Google shows a `TXT` record (`google-site-verification=...`). Add it at the DNS provider of the domain (Vercel DNS if the nameservers are Vercel's, otherwise the registrar), wait for propagation, then press **Verify**. Keep the record permanently.
 3. **Sitemaps** -> enter `sitemap.xml` -> **Submit**. Expect status "Success" and the discovered page count.
-4. **URL inspection**: paste `https://hannoninterinvest.com/` and read the result (indexed or not, selected canonical, detected structured data, rendered HTML).
+4. **URL inspection**: paste `https://www.hannoninterinvest.com/` and read the result (indexed or not, selected canonical, detected structured data, rendered HTML).
 5. If the page is not indexed, press **Request indexing**. Repeat for `/about`, `/services`, `/projects` and the most important project and service pages. Quota is limited; this is a nudge, not a guarantee.
 6. Monitor: **Pages** (indexing coverage and exclusion reasons), **Performance** (queries, clicks, impressions, CTR, position), **Enhancements** (breadcrumbs), **Core Web Vitals** and **Experience**. Check weekly for the first month.
 
-Optional: if a URL-prefix property is preferred, an HTML-tag verification can be added through `metadata.verification.google` in `app/layout.tsx`; the DNS method above is recommended.
+Optional: if a URL-prefix property is preferred, set `GOOGLE_SITE_VERIFICATION` to the verification token in the production environment (wired to `metadata.verification.google` in `app/layout.tsx`); the DNS method above is recommended.
 
 ## Post-deploy verification checklist
 
-- `https://hannoninterinvest.com/robots.txt` and `/sitemap.xml` return 200.
-- `https://www.hannoninterinvest.com/anything` answers 308 to `https://hannoninterinvest.com/anything`.
-- `https://hannoninterinvest.com/favicon.ico`, `/apple-touch-icon.png`, `/icon-192.png`, `/og-image.jpg` return 200.
+- `https://www.hannoninterinvest.com/robots.txt` and `/sitemap.xml` return 200.
+- `https://hannoninterinvest.com/anything` permanently redirects to `https://www.hannoninterinvest.com/anything`.
+- `https://www.hannoninterinvest.com/favicon.ico`, `/apple-touch-icon.png`, `/icon-192.png`, `/og-image.jpg` return 200.
 - Rich Results Test (https://search.google.com/test/rich-results) and Schema Markup Validator (https://validator.schema.org) on the homepage and one service page.
 - Social previews: Facebook Sharing Debugger, LinkedIn Post Inspector, WhatsApp (send the link to yourself). These platforms cache previews; use their "scrape again" tools after changes.
 - PageSpeed Insights on `/`, `/services` and one project page (mobile).
-- `curl -I https://hannoninterinvest.com/admin` shows `X-Robots-Tag: noindex`.
+- `curl -I https://www.hannoninterinvest.com/admin` shows `X-Robots-Tag: noindex`.
 
 ## Business identity (owner action, optional)
 

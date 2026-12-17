@@ -11,7 +11,7 @@ import { getPublishedServices, getVisibleProjects } from "@/lib/server/publicDat
 
 export const dynamic = "force-dynamic";
 
-export const metadata = pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
+export const metadata = pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/", locale: "ar_TN" });
 
 export default async function Home() {
   const [services, projects] = await Promise.all([getPublishedServices(), getVisibleProjects()]);

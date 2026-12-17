@@ -22,7 +22,7 @@ export default function PremiumNavbar() {
       <div className="section-pad mx-auto flex max-w-wrap items-center justify-between gap-4 py-3">
         <Link href="/" aria-label="HANNON — home" className="flex shrink-0 items-center gap-3">
           <span className="relative h-11 w-11">
-            <Image src="https://res.cloudinary.com/dbzweuzla/image/upload/v1786402383/logoha_lpe5ct.webp" alt="HANNON" fill sizes="44px" className="object-contain" />
+            <Image src="https://res.cloudinary.com/dbzweuzla/image/upload/v1786402383/logoha_lpe5ct.webp" alt="HANNON International Investments" fill sizes="44px" className="object-contain" />
           </span>
           <span><strong className="block font-serif text-xl tracking-[.18em]">HANNON</strong><small className="hidden text-[8px] uppercase tracking-[.2em] text-[#d8af6a] min-[420px]:block">International Investments Ltd</small></span>
         </Link>

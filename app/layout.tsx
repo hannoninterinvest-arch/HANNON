@@ -14,6 +14,7 @@ const jost = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap"
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL), title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` }, description: HOME_DESCRIPTION,
   applicationName: SITE_NAME, authors: [{ name: SITE_NAME, url: SITE_URL }], creator: SITE_NAME, publisher: SITE_NAME, category: "business",
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   formatDetection: { telephone: false, email: false, address: false }, manifest: "/manifest.webmanifest",
   icons: { icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" }, { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }], shortcut: "/favicon.ico", apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }] },
   openGraph: { type: "website", siteName: SITE_NAME, locale: "ar_TN", url: SITE_URL, title: HOME_TITLE, description: HOME_DESCRIPTION, images: [OG_IMAGE] },

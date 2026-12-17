@@ -7,17 +7,17 @@ import { useLocale, type Locale } from "./LocaleProvider";
 
 const rotatingHeadlines: Record<Locale, [string, string][]> = {
   ar: [
-    ["من الرؤية إلى مشاريع", "ذات أثر مستدام."],
+    ["حانون للاستثمار وتطوير المشاريع", "في تونس وإفريقيا."],
     ["نربط المستثمرين بالشركاء", "لتحويل الفرص إلى إنجازات."],
     ["حانون للإستثمارات العالمية", "نستثمر. نهيكل. نطوّر."],
   ],
   fr: [
-    ["De la vision à des projets", "à impact durable."],
+    ["Investissement et développement de projets", "en Tunisie et en Afrique."],
     ["Relier les investisseurs", "aux partenaires stratégiques."],
     ["HANNON International", "Investir. Structurer. Développer."],
   ],
   en: [
-    ["From vision to projects", "with lasting impact."],
+    ["Investment and project development", "in Tunisia and Africa."],
     ["Connecting investors", "with strategic partners."],
     ["HANNON International", "Invest. Structure. Develop."],
   ],

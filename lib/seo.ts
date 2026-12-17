@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://hannoninterinvest.com";
+export const SITE_URL = "https://www.hannoninterinvest.com";
 export const SITE_NAME = "HANNON International Investments";
 export const LEGAL_NAME = "HANNON INTERNATIONAL INVESTMENTS";
 export const SHORT_NAME = "HANNON";
 export const TAGLINE = "Structuring Sovereign Capital. Delivering Global Impact.";
 
-export const HOME_TITLE = "حانون للإستثمارات العالمية | الاستثمار وتطوير المشاريع";
+export const HOME_TITLE = "حانون للإستثمارات العالمية | HANNON International Investments";
 export const HOME_DESCRIPTION =
-  "حانون للإستثمارات العالمية شركة تونسية للاستثمار وتطوير المشاريع، تربط المستثمرين والشركاء الصناعيين ومزودي التكنولوجيا في تونس وإفريقيا والأسواق الدولية.";
+  "حانون للإستثمارات العالمية (HANNON) شركة تونسية للاستثمار وتطوير المشاريع والشراكات الدولية في الطاقة والصناعة والتكنولوجيا والصحة والفلاحة، في تونس وإفريقيا.";
 
 export const CONTACT = {
   email: "contact@hannoninterinvest.com",
@@ -82,11 +82,12 @@ type PageMeta = {
   image?: typeof OG_IMAGE;
   type?: "website" | "article";
   noindex?: boolean;
+  locale?: "ar_TN" | "en_US" | "fr_FR";
 };
 
 // Complete, per-page metadata. Child openGraph/twitter objects replace the parent ones in Next.js,
 // so every page declares the full set here instead of relying on inheritance.
-export function pageMetadata({ title, description, path, image = OG_IMAGE, type = "website", noindex }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, image = OG_IMAGE, type = "website", noindex, locale = "en_US" }: PageMeta): Metadata {
   const url = absoluteUrl(path);
   return {
     title: { absolute: title },
@@ -96,7 +97,7 @@ export function pageMetadata({ title, description, path, image = OG_IMAGE, type 
       type,
       url,
       siteName: SITE_NAME,
-      locale: "en_US",
+      locale,
       title,
       description,
       images: [image],
@@ -107,7 +108,7 @@ export function pageMetadata({ title, description, path, image = OG_IMAGE, type 
       description,
       images: [image.url],
     },
-    ...(noindex ? { robots: { index: false, follow: false } } : {}),
+    ...(!INDEXABLE || noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
@@ -131,7 +132,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": organizationId,
     name: LEGAL_NAME,
-    alternateName: [SHORT_NAME, SITE_NAME],
+    alternateName: [SHORT_NAME, SITE_NAME, "حانون للإستثمارات العالمية", "HANNON International Investissements"],
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
@@ -156,7 +157,7 @@ export function organizationJsonLd() {
         contactType: "customer service",
         email: CONTACT.email,
         telephone: CONTACT.phone,
-        availableLanguage: ["English"],
+        availableLanguage: ["Arabic", "French", "English"],
       },
     ],
     areaServed: ["Tunisia", "Africa", "Middle East", "Europe", "Asia"],
@@ -171,8 +172,8 @@ export function websiteJsonLd() {
     "@id": websiteId,
     url: SITE_URL,
     name: SITE_NAME,
-    alternateName: [SHORT_NAME, LEGAL_NAME],
-    inLanguage: "en",
+    alternateName: [SHORT_NAME, LEGAL_NAME, "حانون للإستثمارات العالمية"],
+    inLanguage: ["ar", "fr", "en"],
     publisher: { "@id": organizationId },
   };
 }

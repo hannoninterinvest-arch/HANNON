@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, INDEXABLE } from "@/lib/seo";
 import { getPublishedServices, getVisibleProjects } from "@/lib/server/publicData";
 
 export const dynamic = "force-dynamic";
@@ -14,9 +14,10 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: "weekly" 
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (!INDEXABLE) return [];
   const [services, projects] = await Promise.all([getPublishedServices(), getVisibleProjects()]);
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     ...STATIC_PAGES.map((page) => ({
       url: absoluteUrl(page.path),
       changeFrequency: page.changeFrequency,
@@ -29,9 +30,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...projects.map((project) => ({
       url: absoluteUrl(`/projects/${project.id}`),
-      lastModified: project.updatedAt ? new Date(project.updatedAt) : undefined,
+      lastModified: project.updatedAt && Number.isFinite(Date.parse(String(project.updatedAt))) ? new Date(project.updatedAt) : undefined,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
   ];
+  return Array.from(new Map(entries.map((entry) => [entry.url, entry])).values());
 }
